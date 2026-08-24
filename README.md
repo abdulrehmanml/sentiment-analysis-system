@@ -466,4 +466,4 @@ It demonstrates practical skills across **Data Science, NLP, Machine Learning, D
 
 **GitHub:** [View Profile](https://github.com/abdulrehmanml)
 
-**LinkedIn:** [Connect with me](https://www.linkedin.com/abdul-rehmanmughal)
+**LinkedIn:** [Connect with me](https://www.linkedin.com/in/abdul-rehmanmughal)
