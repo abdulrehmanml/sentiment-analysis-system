@@ -4,7 +4,7 @@ An end-to-end **Natural Language Processing and Machine Learning system** for cl
 
 The project covers the complete workflow from **data cleaning and exploratory analysis to NLP preprocessing, TF-IDF feature extraction, model comparison, external validation, LLM-assisted qualitative analysis, model serialization, and Streamlit deployment**.
 
-**Live Demo:** [Open Sentiment Analysis App](https://sentiment-analysis-system-ml.streamlit.app/)
+**Live Demo:** [Open Sentiment Analysis App](https://sentiment-analysis-system-nlp.streamlit.app/)
 
 **GitHub Repository:** [View Repository](https://github.com/abdulrehmanml/sentiment-analysis-system)
 
@@ -309,9 +309,9 @@ The deployed application allows users to enter a sentence or social-media messag
 
 ### Streamlit Application
 
-**[Open Live Application](https://sentiment-analysis-system-ml.streamlit.app/)**
+**[Open Live Application](https://sentiment-analysis-system-nlp.streamlit.app/)**
 
-[![Streamlit Application](images/sentiment_analysis_app.png)](https://sentiment-analysis-system-ml.streamlit.app/)
+[![Streamlit Application](images/sentiment_analysis_app.png)](https://sentiment-analysis-system-nlp.streamlit.app/)
 
 The deployed prediction uses the saved local machine-learning model and **does not require the Groq API**.
 
