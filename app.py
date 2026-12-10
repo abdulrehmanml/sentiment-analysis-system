@@ -2,14 +2,64 @@ import streamlit as st
 import joblib
 import re
 import nltk
+import shutil
+import zipfile
 
+from pathlib import Path
 from nltk.corpus import stopwords
 
-# Download NLTK stopwords if not already available
-nltk.download("stopwords", quiet=True)
+# Configure NLTK data directory
+NLTK_DATA_DIR = Path("/tmp/nltk_data")
+NLTK_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-# Load English stopwords
-stop_words = set(stopwords.words("english"))
+nltk.data.path.insert(0, str(NLTK_DATA_DIR))
+
+
+# Load English stopwords safely
+def load_stopwords():
+    try:
+        return set(stopwords.words("english"))
+
+    except LookupError:
+        pass
+
+    # Remove potentially corrupted files before retrying
+    zip_file = NLTK_DATA_DIR / "corpora" / "stopwords.zip"
+    corpus_dir = NLTK_DATA_DIR / "corpora" / "stopwords"
+
+    for attempt in range(2):
+        try:
+            if attempt == 1:
+                shutil.rmtree(corpus_dir, ignore_errors=True)
+
+                if zip_file.exists():
+                    zip_file.unlink()
+
+            downloaded = nltk.download(
+                "stopwords",
+                download_dir=str(NLTK_DATA_DIR),
+                quiet=True,
+                force=(attempt == 1),
+                raise_on_error=True
+            )
+
+            if not downloaded:
+                raise RuntimeError("NLTK stopwords download failed.")
+
+            return set(stopwords.words("english"))
+
+        except (EOFError, zipfile.BadZipFile, LookupError):
+            shutil.rmtree(corpus_dir, ignore_errors=True)
+
+            if zip_file.exists():
+                zip_file.unlink()
+
+    raise RuntimeError("Unable to download NLTK stopwords.")
+
+
+stop_words = load_stopwords()
+
+# Preserve negation words
 stop_words -= {"no", "not", "nor", "never"}
 
 # Load model and vectorizer
